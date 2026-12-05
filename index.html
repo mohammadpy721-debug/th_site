@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-lang="fa" data-mode="light" data-theme="rose">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مهرنوش وحیدی — مدرس زبان انگلیسی</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <script>
+    // تم تصادفی قبل از رندر، تا فلش تم دیده نشه
+    (function () {
+      var themes = ["rose", "lilac", "blush"];
+      document.documentElement.dataset.theme = themes[Math.floor(Math.random() * themes.length)];
+    })();
+  </script>
+  <style>
+    /* ---------- تم‌ها ---------- */
+    :root, [data-theme="rose"] {
+      --primary: #7A2E5C; --accent: #C2578F; --soft: #F7C6DA;
+      --bg: #FFF8FB; --surface: #FFFFFF; --text: #3D1F33; --muted: #8A6A7E; --border: #F0D5E3;
+      --footer: #7A2E5C; --contact-from: #7A2E5C; --contact-to: #C2578F;
+    }
+    [data-theme="lilac"] {
+      --primary: #4B3B7A; --accent: #8E6CC4; --soft: #DCCFF5;
+      --bg: #F9F7FF; --surface: #FFFFFF; --text: #2B2145; --muted: #7A6E96; --border: #E3DBF3;
+      --footer: #4B3B7A; --contact-from: #4B3B7A; --contact-to: #8E6CC4;
+    }
+    [data-theme="blush"] {
+      --primary: #8A3B3B; --accent: #D9827A; --soft: #FAD4CE;
+      --bg: #FFF9F7; --surface: #FFFFFF; --text: #3F2222; --muted: #9A7270; --border: #F3D9D4;
+      --footer: #8A3B3B; --contact-from: #8A3B3B; --contact-to: #D9827A;
+    }
+
+    /* ---------- حالت تاریک ---------- */
+    [data-mode="dark"] {
+      --bg: #140E18; --surface: #1F1626; --text: #F4E9F1; --muted: #B7A0B5; --border: #3A2B42;
+    }
+    [data-mode="dark"][data-theme="rose"]  { --primary: #E58DB5; --accent: #F3A6C8; --soft: #4A2640; --footer: #0C070F; --contact-from: #5E2549; --contact-to: #9C3F74; }
+    [data-mode="dark"][data-theme="lilac"] { --primary: #B9A4E8; --accent: #C9B5F5; --soft: #2F2446; --footer: #0C0A14; --contact-from: #33265A; --contact-to: #5C4A92; }
+    [data-mode="dark"][data-theme="blush"] { --primary: #F0A39B; --accent: #F5B5AD; --soft: #4A2B2A; --footer: #120B0B; --contact-from: #5A2E2C; --contact-to: #8E4A45; }
+
+    /* ---------- زبان ---------- */
+    html[data-lang="fa"] .en { display: none !important; }
+    html[data-lang="en"] .fa { display: none !important; }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background: var(--bg); color: var(--text);
+      line-height: 1.9; overflow-x: hidden;
+      transition: background .5s, color .5s;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- پرده‌ی ورود (فقط با JS) ---------- */
+    .intro {
+      display: none;
+      position: fixed; inset: 0; z-index: 100;
+      background: var(--primary);
+      color: #fff;
+      place-items: center;
+      text-align: center;
+      transition: transform .9s cubic-bezier(.7,0,.2,1);
+    }
+    .js .intro { display: grid; }
+    .intro.leave { transform: translateY(-100%); }
+    .intro-inner { display: grid; gap: 12px; justify-items: center; }
+    .intro-line {
+      width: 160px; height: 2px;
+      background: linear-gradient(90deg, transparent, #fff, transparent);
+      animation: grow .9s ease both;
+    }
+    .intro-name {
+      font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 800;
+      animation: rise .9s cubic-bezier(.2,.7,.2,1) .3s both;
+    }
+    .intro-sub {
+      font-size: .9rem; letter-spacing: .2em; opacity: .85;
+      animation: rise .9s cubic-bezier(.2,.7,.2,1) .6s both;
+    }
+    @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- هدر ---------- */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 64px; gap: 16px; }
+    .logo { font-weight: 800; color: var(--primary); white-space: nowrap; }
+    .logo .sep { color: var(--accent); }
+    nav ul { display: flex; gap: 22px; list-style: none; }
+    nav a { color: var(--muted); font-size: 0.92rem; transition: color .2s; }
+    nav a:hover { color: var(--accent); }
+    .tools { display: flex; gap: 8px; align-items: center; }
+    .tool-btn {
+      font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--text);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 14px; cursor: pointer;
+      transition: border-color .2s, transform .2s;
+    }
+    .tool-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    /* ---------- هیرو ---------- */
+    .hero { padding: 90px 0 70px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; top: -120px; left: -120px;
+      width: 420px; height: 420px; border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--soft) 70%, transparent), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; position: relative; }
+    .js .hero-content { opacity: 0; transform: translateY(24px); }
+    .js.loaded .hero-content { opacity: 1; transform: none; transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+
+    .badge {
+      display: inline-block; padding: 6px 16px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--accent); font-size: 0.85rem; margin-bottom: 22px;
+    }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.3; }
+    .gradient {
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--soft));
+      background-size: 200% auto;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: shine 6s linear infinite;
+    }
+    @keyframes shine { to { background-position: 200% center; } }
+    .lead { margin-top: 18px; color: var(--muted); max-width: 560px; font-size: 1.05rem; }
+    .actions { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 26px; border-radius: 14px; font-weight: 600; font-size: 0.95rem;
+      border: 1px solid transparent; transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--primary); color: var(--surface); box-shadow: 0 10px 25px -10px var(--primary); }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent); }
+
+    .portrait {
+      position: relative; justify-self: center;
+      width: min(320px, 100%); aspect-ratio: 4 / 5;
+      border-radius: 28px; overflow: hidden;
+      background: linear-gradient(160deg, var(--soft), var(--accent) 60%, var(--primary));
+      box-shadow: 0 30px 60px -30px var(--primary);
+      perspective: 900px;
+    }
+    .portrait::after {
+      content: ""; position: absolute; inset: 14px;
+      border: 1px solid rgba(255,255,255,.5); border-radius: 20px; pointer-events: none;
+    }
+    .portrait-icon {
+      width: 100%; height: 100%; display: grid; place-items: center;
+      font-size: 6rem; animation: bob 6s ease-in-out infinite;
+    }
+    .portrait .chip {
+      position: absolute; bottom: 18px; right: 18px; left: 18px;
+      background: rgba(255,255,255,.2); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 14px;
+      padding: 10px 14px; font-size: .85rem; display: flex; justify-content: space-between;
+    }
+    .portrait .chip b { font-weight: 800; }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    /* ---------- بخش‌ها ---------- */
+    section { padding: 72px 0; border-top: 1px solid var(--border); }
+    .container > section:first-child { border-top: none; }
+    .section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; }
+    .section-title h2 { font-size: 1.7rem; font-weight: 800; color: var(--primary); }
+    .section-title::before {
+      content: ""; width: 4px; height: 28px; border-radius: 4px;
+      background: linear-gradient(var(--primary), var(--accent));
+    }
+
+    /* ظاهر شدن با اسکرول (فقط با JS) */
+    .js .js-reveal {
+      opacity: 0;
+      transform: perspective(900px) translateY(40px) rotateX(10deg);
+      transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1);
+    }
+    .js .js-reveal.in { opacity: 1; transform: none; }
+
+    .about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: start; }
+    .about-grid p { color: var(--muted); margin-bottom: 16px; }
+    .stats { display: grid; gap: 14px; }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px 24px; transition: transform .3s, box-shadow .3s;
+    }
+    .stat:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -18px var(--primary); }
+    .stat strong { display: block; font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+    .stat span { color: var(--muted); font-size: 0.9rem; }
+
+    /* تایم‌لاین */
+    .timeline { position: relative; padding-right: 28px; }
+    .timeline::before {
+      content: ""; position: absolute; right: 6px; top: 8px; bottom: 8px;
+      width: 2px; background: var(--border);
+    }
+    .item { position: relative; margin-bottom: 28px; }
+    .item::before {
+      content: ""; position: absolute; right: -28px; top: 26px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--accent);
+    }
+
+    /* کارت‌های سه‌بعدی */
+    .tilt {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 24px 28px; position: relative; overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform .25s ease-out, border-color .3s, box-shadow .3s;
+    }
+    .tilt::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
+      opacity: 0; transition: opacity .3s;
+    }
+    .tilt:hover::before { opacity: 1; }
+    .tilt:hover { border-color: var(--accent); box-shadow: 0 20px 40px -22px var(--primary); }
+
+    .item-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+    .item-head h3 { font-size: 1.1rem; font-weight: 700; }
+    .company { color: var(--accent); font-size: 0.95rem; }
+    .date { color: var(--muted); font-size: 0.85rem; direction: ltr; }
+
+    /* سطوح */
+    .track { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .level {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px 10px; text-align: center; position: relative; overflow: hidden; transition: transform .3s;
+    }
+    .level:hover { transform: translateY(-6px); }
+    .level::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+    .level strong { display: block; font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+    .level span { font-size: 0.8rem; color: var(--muted); }
+    .levels-note { margin-top: 20px; color: var(--muted); text-align: center; }
+
+    /* کارت‌ها */
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--primary); }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* تماس */
+    #contact {
+      background: linear-gradient(160deg, var(--contact-from), var(--contact-to));
+      color: #fff; border-top: none; text-align: center; border-radius: 28px;
+      padding: 64px 32px; margin-bottom: 40px;
+    }
+    #contact .section-title { justify-content: center; }
+    #contact .section-title h2 { color: #fff; }
+    #contact .section-title::before { background: #fff; }
+    #contact > p { color: rgba(255,255,255,.85); max-width: 520px; margin: 0 auto 28px; }
+    .contact-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; max-width: 640px; margin: 0 auto; }
+    .tile {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+      border-radius: 18px; padding: 18px 20px; text-align: start; transition: background .3s, transform .3s;
+    }
+    .tile:hover { background: rgba(255,255,255,.22); transform: translateY(-3px); }
+    .tile small { display: block; color: rgba(255,255,255,.8); font-size: 0.82rem; }
+    .tile strong { display: block; direction: ltr; text-align: start; overflow-wrap: anywhere; }
+
+    footer {
+      background: var(--footer); color: rgba(255,255,255,.8);
+      padding: 28px 0; font-size: 0.85rem; text-align: center;
+    }
+
+    /* ---------- موبایل ---------- */
+    @media (max-width: 860px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .portrait { order: -1; width: min(240px, 70%); }
+    }
+    @media (max-width: 760px) {
+      nav ul { display: none; }
+      .hero { padding: 56px 0 44px; }
+      .track { grid-template-columns: repeat(3, 1fr); }
+      #contact { padding: 48px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- پرده‌ی ورود -->
+  <div class="intro" id="intro">
+    <div class="intro-inner">
+      <span class="intro-line"></span>
+      <span class="intro-name">مهرنوش وحیدی  Mehrnoush Vahidi</span>
+      <span class="intro-sub">ENGLISH TEACHER · A1 — C1</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <span class="logo">
+        <span class="fa">مهرنوش <span class="sep"></span> وحیدی</span>
+        <span class="en">Mehrnoush <span class="sep"></span> Vahidi</span>
+      </span>
+      <nav>
+        <ul>
+          <li><a href="#about"><span class="fa">درباره من</span><span class="en">About</span></a></li>
+          <li><a href="#experience"><span class="fa">سوابق</span><span class="en">Experience</span></a></li>
+          <li><a href="#levels"><span class="fa">سطوح</span><span class="en">Levels</span></a></li>
+          <li><a href="#certs"><span class="fa">مدارک</span><span class="en">Certificates</span></a></li>
+          <li><a href="#projects"><span class="fa">دوره‌ها</span><span class="en">Courses</span></a></li>
+          <li><a href="#contact"><span class="fa">تماس</span><span class="en">Contact</span></a></li>
+        </ul>
+      </nav>
+      <div class="tools">
+        <button class="tool-btn" id="langBtn" aria-label="Change language">EN / فا</button>
+        <button class="tool-btn" id="modeBtn" aria-label="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge"><span class="fa">مدرس زبان انگلیسی</span><span class="en">English Teacher</span></span>
+        <h1>
+          <span class="fa">سلام، من <span class="gradient">مهرنوش وحیدی</span> هستم</span>
+          <span class="en">Hello, I'm <span class="gradient">Mehrnoush Vahidi</span></span>
+        </h1>
+        <p class="lead">
+          <span class="fa">آموزش انگلیسی در تمامی سطوح از A1 تا C1، به صورت آنلاین و حضوری، عمومی و خصوصی.</span>
+          <span class="en">English instruction at all levels from A1 to C1, online and in person, in group and private classes.</span>
+        </p>
+        <div class="actions">
+          <a href="#contact" class="btn btn-primary"><span class="fa">تماس برای کلاس</span><span class="en">Book a class</span></a>
+          <a href="#projects" class="btn btn-ghost"><span class="fa">دوره‌ها</span><span class="en">Courses</span></a>
+        </div>
+      </div>
+      <div class="portrait">
+        <div class="portrait-icon">📚</div>
+        <div class="chip"><span class="fa">سطوح تدریس</span><span class="en">Levels</span><b>A1 – C1</b></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <section id="about" class="js-reveal">
+      <div class="section-title"><h2><span class="fa">درباره من</span><span class="en">About Me</span></h2></div>
+      <div class="about-grid">
+        <div>
+          <p><span class="fa">من مهرنوش وحیدی هستم، مدرس زبان انگلیسی با مدرک کارشناسی آموزش زبان انگلیسی. تدریس را با هدف یادگیری واقعی و کاربردی زبان انجام می‌دهم، از مبتدی تا پیشرفته.</span><span class="en">I am Mehrnoush Vahidi, an English teacher holding a Bachelor's degree in English Language Teaching. I focus on real, practical learning, from beginner to advanced.</span></p>
+          <p><span class="fa">کلاس‌ها را هم به صورت آنلاین و هم حضوری برگزار می‌کنم و هم دوره‌های عمومی و هم کلاس‌های خصوصی دارم.</span><span class="en">I teach both online and in person, offering general group courses as well as private lessons.</span></p>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>+4</strong><span><span class="fa">سال سابقه‌ی تدریس</span><span class="en">Years of teaching experience</span></span></div>
+          <div class="stat"><strong>A1 – C1</strong><span><span class="fa">تمامی سطوح</span><span class="en">All levels</span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="js-reveal">
+      <div class="section-title"><h2><span class="fa">سوابق آموزشی</span><span class="en">Teaching Experience</span></h2></div>
+      <div class="timeline">
+        <div class="item">
+          <div class="tilt">
+            <div class="item-head">
+              <h3><span class="fa">مدرس زبان انگلیسی</span><span class="en">English Teacher</span></h3>
+              <span class="date"><span class="fa">۳ سال</span><span class="en">3 years</span></span>
+            </div>
+            <p class="company">Farhikhtegan Farda</p>
+            <p><span class="fa">تدریس انگلیسی در تمامی سطوح از A1 تا C1.</span><span class="en">Teaching English at all levels from A1 to C1.</span></p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="tilt">
+            <div class="item-head">
+              <h3><span class="fa">مدرس زبان انگلیسی</span><span class="en">English Teacher</span></h3>
+              <span class="date"><span class="fa">۱ سال</span><span class="en">1 year</span></span>
+            </div>
+            <p class="company"><span class="fa">جهاد دانشگاهی</span><span class="en">Jihad Daneshgahi</span></p>
+            <p><span class="fa">تدریس انگلیسی در تمامی سطوح از A1 تا C1.</span><span class="en">Teaching English at all levels from A1 to C1.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="levels" class="js-reveal">
+      <div class="section-title"><h2><span class="fa">سطوح تدریس</span><span class="en">Teaching Levels</span></h2></div>
+      <div class="track">
+        <div class="level"><strong>A1</strong><span><span class="fa">مبتدی</span><span class="en">Beginner</span></span></div>
+        <div class="level"><strong>A2</strong><span><span class="fa">مقدماتی</span><span class="en">Elementary</span></span></div>
+        <div class="level"><strong>B1</strong><span><span class="fa">متوسط</span><span class="en">Intermediate</span></span></div>
+        <div class="level"><strong>B2</strong><span><span class="fa">بالاتر از متوسط</span><span class="en">Upper-Intermediate</span></span></div>
+        <div class="level"><strong>C1</strong><span><span class="fa">پیشرفته</span><span class="en">Advanced</span></span></div>
+      </div>
+      <p class="levels-note"><span class="fa">از صفر تا سطح پیشرفته، در تمامی سطوح تدریس می‌کنم.</span><span class="en">From zero to advanced, I teach at every level.</span></p>
+    </section>
+
+    <section id="certs" class="js-reveal">
+      <div class="section-title"><h2><span class="fa">مدارک</span><span class="en">Certificates</span></h2></div>
+      <div class="grid-cards">
+        <div class="tilt card">
+          <h3><span class="fa">کارشناسی آموزش زبان انگلیسی</span><span class="en">BA in English Language Teaching</span></h3>
+          <p><span class="fa">مدرک تحصیلی در رشته‌ی آموزش زبان انگلیسی.</span><span class="en">Academic degree in English Language Teaching.</span></p>
+        </div>
+        <div class="tilt card">
+          <h3>TTC</h3>
+          <p><span class="fa">گواهی آموزش زبان انگلیسی (Teaching English Certificate).</span><span class="en">Teaching English Certificate.</span></p>
+        </div>
+        <div class="tilt card">
+          <h3>FCE</h3>
+          <p><span class="fa">گواهی First Certificate in English در سطح B2.</span><span class="en">First Certificate in English, level B2.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="js-reveal">
+      <div class="section-title"><h2><span class="fa">دوره‌ها</span><span class="en">Courses</span></h2></div>
+      <div class="grid-cards">
+        <div class="tilt card">
+          <h3><span class="fa">دوره‌ی زبان انگلیسی عمومی</span><span class="en">General English Course</span></h3>
+          <p><span class="fa">کلاس‌های گروهی در تمامی سطوح، به صورت آنلاین و حضوری.</span><span class="en">Group classes at all levels, online and in person.</span></p>
+        </div>
+        <div class="tilt card">
+          <h3><span class="fa">کلاس خصوصی</span><span class="en">Private Lessons</span></h3>
+          <p><span class="fa">برنامه‌ی اختصاصی متناسب با هدف و سطح هر زبان‌آموز، آنلاین یا حضوری.</span><span class="en">A personalized plan matched to each learner's goal and level, online or in person.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="js-reveal">
+      <div class="section-title"><h2><span class="fa">تماس</span><span class="en">Contact</span></h2></div>
+      <p><span class="fa">برای مشاوره یا رزرو کلاس، از راه‌های زیر با من در تماس باشید.</span><span class="en">For consultation or to book a class, please get in touch through the details below.</span></p>
+      <div class="contact-tiles">
+        <div class="tile"><small><span class="fa">شماره تماس</span><span class="en">Phone</span></small><strong>09331413895</strong></div>
+        <div class="tile"><small><span class="fa">ایمیل</span><span class="en">Email</span></small><strong>Mehrnoush2803@gmail.com</strong></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <span class="fa">مهرنوش وحیدی — تمامی حقوق محفوظ است.</span><span class="en">Mehrnoush Vahidi — All rights reserved.</span></p>
+  </footer>
+
+  <script>
+    const html = document.documentElement;
+    html.classList.add("js");
+
+    // ---------- پرده‌ی ورود ----------
+    const intro = document.getElementById("intro");
+    setTimeout(() => intro.classList.add("leave"), 1800);
+    setTimeout(() => {
+      intro.remove();
+      html.classList.add("loaded");
+    }, 2800);
+
+    // ---------- تغییر روشن / تاریک ----------
+    const modeBtn = document.getElementById("modeBtn");
+    modeBtn.addEventListener("click", () => {
+      const dark = html.dataset.mode === "dark";
+      html.dataset.mode = dark ? "light" : "dark";
+      modeBtn.textContent = dark ? "🌙" : "☀️";
+    });
+
+    // ---------- تغییر زبان ----------
+    const langBtn = document.getElementById("langBtn");
+    langBtn.addEventListener("click", () => {
+      const toEn = html.dataset.lang === "fa";
+      html.dataset.lang = toEn ? "en" : "fa";
+      html.lang = toEn ? "en" : "fa";
+      html.dir = toEn ? "ltr" : "rtl";
+      document.title = toEn
+        ? "Mehrnoush Vahidi — English Teacher"
+        : "مهرنوش وحیدی — مدرس زبان انگلیسی";
+    });
+
+    // ---------- ظاهر شدن بخش‌ها ----------
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".js-reveal").forEach((el) => io.observe(el));
+
+    // ---------- کج شدن سه‌بعدی کارت‌ها با ماوس ----------
+    document.querySelectorAll(".tilt").forEach((el) => {
+      el.addEventListener("mousemove", (e) => {
+        const r = el.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        const rx = (y / r.height - 0.5) * -10;
+        const ry = (x / r.width - 0.5) * 10;
+        el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
+        el.style.setProperty("--mx", x + "px");
+        el.style.setProperty("--my", y + "px");
+      });
+      el.addEventListener("mouseleave", () => {
+        el.style.transform = "";
+      });
+    });
+  </script>
+</body>
+</html>
